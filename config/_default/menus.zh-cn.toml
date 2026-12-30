@@ -7,6 +7,10 @@
   pageRef = "compare"
   weight = 20
 [[main]]
+  name = "指南"
+  pageRef = "guides"
+  weight = 25
+[[main]]
   name = "方法与中立机制"
   pageRef = "methodology"
   weight = 30
@@ -14,3 +18,12 @@
   name = "标签"
   pageRef = "tags"
   weight = 10
+
+[[footer]]
+  name = "关于"
+  pageRef = "about"
+  weight = 20
+[[footer]]
+  name = "对比表"
+  pageRef = "compare"
+  weight = 30

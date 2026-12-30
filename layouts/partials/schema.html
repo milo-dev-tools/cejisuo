@@ -1,0 +1,36 @@
+{{- $org := dict "@type" "Organization" "name" "测机所" "url" site.Home.Permalink -}}
+{{- if .IsHome -}}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@graph" (slice
+  (dict "@type" "WebSite" "@id" (printf "%s#website" site.Home.Permalink) "name" "测机所" "url" site.Home.Permalink "inLanguage" "zh-CN" "description" site.Params.description "publisher" $org)
+  (dict "@type" "Organization" "@id" (printf "%s#org" site.Home.Permalink) "name" "测机所" "url" site.Home.Permalink "description" site.Params.description)
+) | jsonify | safeJS }}
+</script>
+{{- else if and (eq .Section "reviews") .IsPage -}}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@graph" (slice
+  (dict "@type" "Review" "name" .Title "headline" .Title "description" .Description "inLanguage" "zh-CN" "url" .Permalink
+    "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02")
+    "author" $org "publisher" $org
+    "itemReviewed" (dict "@type" "Product" "name" .Params.plan "description" .Params.specs "category" "VPS")
+    "reviewRating" (dict "@type" "Rating" "ratingValue" .Params.score "bestRating" 10 "worstRating" 0))
+  (dict "@type" "BreadcrumbList" "itemListElement" (slice
+    (dict "@type" "ListItem" "position" 1 "name" "首页" "item" site.Home.Permalink)
+    (dict "@type" "ListItem" "position" 2 "name" "服务器测评" "item" (printf "%sreviews/" site.Home.Permalink))
+    (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)))
+) | jsonify | safeJS }}
+</script>
+{{- else if .IsSection -}}
+{{- $items := slice -}}
+{{- range $i, $p := .Pages -}}
+{{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $p.Title "url" $p.Permalink) -}}
+{{- end -}}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@type" "CollectionPage" "name" .Title "description" .Description "url" .Permalink "inLanguage" "zh-CN"
+  "mainEntity" (dict "@type" "ItemList" "itemListElement" $items) | jsonify | safeJS }}
+</script>
+{{- else -}}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@type" "WebPage" "name" .Title "description" .Description "url" .Permalink "inLanguage" "zh-CN" "publisher" $org | jsonify | safeJS }}
+</script>
+{{- end -}}
