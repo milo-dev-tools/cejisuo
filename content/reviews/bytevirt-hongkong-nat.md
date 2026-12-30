@@ -2,7 +2,7 @@
 title: ByteVirt 香港 NAT 512MB ¥51/年测评：便宜是真便宜，性能也是真弱
 short: ByteVirt · 香港 NAT
 description: ByteVirt 香港 NAT 1核/512MB ¥51/年实测：测速峰值不低，但磁盘顺序写仅 2 MiB/s、回程 ICMP 受限、流媒体多项网络异常。样本 1 台。
-date: 2026-12-31
+date: 2026-12-30
 score: 5.0
 verdict: 谨慎
 tags: ["香港", "ByteVirt", "NAT"]
