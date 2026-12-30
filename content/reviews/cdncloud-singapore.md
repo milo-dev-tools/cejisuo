@@ -51,6 +51,8 @@ samples: 1 台，结论只对本样本负责
 | 磁盘 4K 随机混合 | — | 读 3.52 MB/s（860 IOPS）· 写 3.55 MB/s（868 IOPS） |
 | 磁盘 1M 混合 | — | 总计约 908 MB/s |
 
+![FeatherProbe 硬件测评报告截图：下载 4.88 Mbps、上传 6.43 Mbps、延迟 32.8ms、环境分 260.16，提示 CPU 配额为单核 20%](/images/cdncloud-singapore/benchmark.jpg)
+
 两套工具口径不同，分歧并列不取好看的。共同结论：4K 随机 IOPS 不到 900，跑数据库会难受；CPU 配额受限，单核性能只有同价位独享单核的一部分。探针 Agent 本机常驻内存约 420KB，对 1G 机器无负担。
 
 ## 网络实测（晚高峰 22:15）
@@ -70,11 +72,15 @@ samples: 1 台，结论只对本样本负责
 
 回程线路（FeatherProbe 回程插件，13 个目标全返回）：电信走 163（广州方向 CN2 GIA），联通走 4837，移动走 CMIN2/CMI。独立 traceroute 佐证：电信上海经 59.43 段、联通经 219.158 段、移动经 223.120 段。不是三网全程高端线路，晚高峰主力方向延迟和丢包尚可，北方移动方向明显弱。
 
+![FeatherProbe 回程线路报告截图：已到达 13/13，北京电信 75.55ms、上海电信 68.07ms、广州电信 44.81ms、北京联通 4837 84.63ms](/images/cdncloud-singapore/route.jpg)
+
 平峰数据未测，不拿晚高峰数据冒充全天。
 
 ## 流媒体与 AI 解锁
 
 FeatherProbe 流媒体与 AI 插件判定（出口地区新加坡）：ChatGPT、Netflix、YouTube、Disney+、TikTok 均可用。独立请求佐证：Netflix 跳转港区页面、YouTube 地区显示 HK、ChatGPT 出口定位 SG——**地区口径分裂**：部分服务认这 IP 是香港，部分认新加坡。解锁是真的，地区标签不统一，介意地区一致性的自己权衡。无 IPv6，IPv6 解锁未测（不适用）。
+
+![FeatherProbe 流媒体与 AI 检测报告截图：页面可达 9、访问受限 0，Netflix 公开页可达、请求国家香港](/images/cdncloud-singapore/streaming.jpg)
 
 ## IP 质量（多源并列）
 
@@ -85,6 +91,8 @@ FeatherProbe 流媒体与 AI 插件判定（出口地区新加坡）：ChatGPT�
 | ipinfo | 新加坡，AS153656 OWGELS |
 | ip-api | 香港，hosting=true，proxy=false |
 | proxycheck.io | 香港，Business，proxy=no |
+
+![FeatherProbe IP 质量报告截图：新加坡 SG、AS153656，ScoreIP 风险分 39、FFraud 35，分类有分歧](/images/cdncloud-singapore/ipquality.jpg)
 
 分歧如实写：地理定位新加坡/香港两派，机房属性多源一致（hosting/Business），代理判定一致为否。ScoreIP 首查 39 分、复查 30 分 Excellent，两个数都照发不修饰。
 
@@ -103,3 +111,4 @@ FeatherProbe 流媒体与 AI 插件判定（出口地区新加坡）：ChatGPT�
 - 关键原始数值已全部写在正文表格，可按相同命令复现
 - 2026-12-30：首发。稳定性为暂定分，7 天监控后更新
 - 2026-12-30 23:36：ScoreIP 公开查询复查为 30 分 Excellent（首查 39 分），已同步正文与对比表
+- 2026-12-30 23:43：补四个探针插件报告截图
