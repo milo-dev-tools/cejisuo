@@ -16,7 +16,7 @@ price_full: $12/月（商家提供价格，核对日期 2026-12-30；续费价�
 cpu: 289（FeatherProbe 单核分，配额受限）
 loss: 主力方向 0%，移动北京 15%
 route: 电信 163/CN2 · 联通 4837 · 移动 CMIN2/CMI
-iprisk: 低（ScoreIP 39 分）
+iprisk: 低（ScoreIP 30 分 Excellent）
 source: 商家提供测试机
 samples: 1 台，结论只对本样本负责
 ---
@@ -80,13 +80,13 @@ FeatherProbe 流媒体与 AI 插件判定（出口地区新加坡）：ChatGPT�
 
 | 来源 | 判定 |
 |---|---|
-| ScoreIP | 39 分 Standard，ASN AS153656，分类 Unknown |
+| ScoreIP | 首查 39 分 Standard；2026-12-30 23:36 公开查询复查 30 分 Excellent，ASN AS153656，Operator/Usage 均 Unknown，代理检测结论需 credits 未公开 |
 | FeatherProbe ipquality | 原生 IP，风险低，地区新加坡 |
 | ipinfo | 新加坡，AS153656 OWGELS |
 | ip-api | 香港，hosting=true，proxy=false |
 | proxycheck.io | 香港，Business，proxy=no |
 
-分歧如实写：地理定位新加坡/香港两派，机房属性多源一致（hosting/Business），代理判定一致为否。ScoreIP 给 39 分不算低风险满分档，我们照发不修饰。
+分歧如实写：地理定位新加坡/香港两派，机房属性多源一致（hosting/Business），代理判定一致为否。ScoreIP 首查 39 分、复查 30 分 Excellent，两个数都照发不修饰。
 
 ## 稳定性
 
@@ -102,3 +102,4 @@ FeatherProbe 流媒体与 AI 插件判定（出口地区新加坡）：ChatGPT�
 - 测试工具：FeatherProbe benchmark v0.4.0 / ipquality / 流媒体与 AI / 回程线路插件，YABS v2026-12-28（跳过 iperf 与 Geekbench，5M 带宽下不烧流量），ping/traceroute/dd/OpenSSL 独立命令
 - 关键原始数值已全部写在正文表格，可按相同命令复现
 - 2026-12-30：首发。稳定性为暂定分，7 天监控后更新
+- 2026-12-30 23:36：ScoreIP 公开查询复查为 30 分 Excellent（首查 39 分），已同步正文与对比表
