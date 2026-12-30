@@ -11,4 +11,4 @@
 hugo server
 ```
 ## 部署
-push 到 main 后 GitHub Actions 自动构建部署 GitHub Pages（`.github/workflows/pages.yml`）。自定义域名 cejisuo.com（`static/CNAME`），DNS 指向 GitHub Pages 后在仓库 Settings > Pages 开 Enforce HTTPS。
+push 到 main 后 GitHub Actions 自动构建部署 GitHub Pages（`.github/workflows/pages.yml`）。域名 cejisuo.com 注册并配 DNS 后：把 config/_default/hugo.toml 的 baseURL 改回 https://cejisuo.com/，在仓库 Settings > Pages 填自定义域名并开 Enforce HTTPS。

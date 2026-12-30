@@ -1,5 +1,5 @@
 theme = "blowfish"
-baseURL = "https://cejisuo.com/"
+baseURL = "https://milo-dev-tools.github.io/cejisuo/"
 defaultContentLanguage = "zh-cn"
 enableRobotsTXT = true
 summaryLength = 30
