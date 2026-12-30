@@ -1,0 +1,16 @@
+[[main]]
+  name = "测评"
+  pageRef = "reviews"
+  weight = 10
+[[main]]
+  name = "对比表"
+  pageRef = "compare"
+  weight = 20
+[[main]]
+  name = "方法与中立机制"
+  pageRef = "methodology"
+  weight = 30
+[[footer]]
+  name = "标签"
+  pageRef = "tags"
+  weight = 10

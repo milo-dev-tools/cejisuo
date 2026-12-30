@@ -1,0 +1,14 @@
+locale = "zh-cn"
+label = "简体中文"
+weight = 1
+title = "测机所"
+[params]
+  displayName = "简体中文"
+  isoCode = "zh-cn"
+  rtl = false
+  dateFormat = "2006-01-02"
+  description = "中立的服务器实测：评分公式先公开、双工具交叉验证、原始数据公开。买之前看实测，买之后自己验机。"
+[params.author]
+  name = "测机所"
+  headline = "中立服务器实测"
+  bio = "评分公式先公开，原始数据可复现，敢给差评。"
