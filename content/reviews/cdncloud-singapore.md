@@ -6,7 +6,7 @@ date: 2026-12-30
 score: 6.5
 verdict: 谨慎
 tags: ["新加坡", "CDNCloud", "原生IP"]
-categories: ["测评"]
+categories: ["建站外贸"]
 facts: 原生新加坡 IP 低风险 · 流媒体/AI 全解锁 · 电信上海 68ms 0% 丢包 · 带宽实测约 5Mbps
 fit: 需要新加坡原生 IP 解锁的用户
 plan: CDNCloud · 新加坡（套餐名未提供）

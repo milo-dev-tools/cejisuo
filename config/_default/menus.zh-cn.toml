@@ -1,5 +1,13 @@
 [[main]]
-  name = "测评"
+  name = "玩鸡"
+  url = "/categories/玩鸡/"
+  weight = 5
+[[main]]
+  name = "建站外贸"
+  url = "/categories/建站外贸/"
+  weight = 8
+[[main]]
+  name = "全部测评"
   pageRef = "reviews"
   weight = 10
 [[main]]

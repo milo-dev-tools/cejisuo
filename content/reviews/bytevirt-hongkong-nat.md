@@ -6,7 +6,7 @@ date: 2026-12-30
 score: 5.0
 verdict: 谨慎
 tags: ["香港", "ByteVirt", "NAT"]
-categories: ["测评"]
+categories: ["玩鸡"]
 facts: ¥51/年 · 测速下载 39 Mbps · 磁盘写 2 MiB/s · 回程 ICMP 受限 · 流媒体多项异常
 fit: 预算极低、只挂轻量服务的玩具机
 plan: ByteVirt · 香港 NAT（套餐名未提供）
