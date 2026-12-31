@@ -54,6 +54,10 @@ NAT 小鸡，就是一台物理机切很多小容器，你和别人共用一个�
 
 探针 Agent 常驻内存约 2.5MB，256MB 的机器挂它毫无压力——这正是玩鸡该有的样子。
 
+![赫尔辛基硬件测评报告：下载 88.28 Mbps、上传 160.34 Mbps、环境分 1052.28](/images/natvps-256/helsinki-benchmark.jpg)
+
+![费城硬件测评报告：下载 83.01 Mbps、上传 199.05 Mbps、环境分 447.25](/images/natvps-256/philly-benchmark.jpg)
+
 ## 网络：到国内远，但不丢包
 
 赫尔辛基到电信上海 210ms、联通广州 299ms、移动上海 254ms；费城到电信上海 225ms、联通广州 220ms、移动上海 261ms。都是各 10 个包、0% 丢包。
@@ -69,12 +73,20 @@ NAT 小鸡，就是一台物理机切很多小容器，你和别人共用一个�
 
 5.5 美元的机器能开 Netflix 和 ChatGPT，性价比这块没话说。但共享 IP 的解锁随时可能被封，今天能开不保证下个月还能开，买之前想清楚。
 
+![赫尔辛基流媒体与 AI 检测报告：Netflix、ChatGPT 等公开页可达](/images/natvps-256/helsinki-streaming.jpg)
+
+![费城流媒体与 AI 检测报告：Netflix 美国区、ChatGPT 公开页可达](/images/natvps-256/philly-streaming.jpg)
+
 ## IP 质量：机房 IP，别指望装住宅
 
 - 赫尔辛基：Hetzner 机房，四源一致判机房云，ScoreIP 39 分
 - 费城：Hop One，ScoreIP 和 IP99 判机房云，FFraud 和 Ipto 判住宅宽带，ScoreIP 28 分
 
-费城这台分类四源分歧，照实并列：两家说机房、两家说住宅。代理、VPN、Tor 四源一致未命中。拿它注册账号、过风控，别抱太大期望；正常挂服务没问题。
+费城这台分类四源分歧，照实并列：两家说机房、两家说住宅。FFraud 还命中了代理和滥用，风险分给到 64，另外三源没命中——分歧照发，不挑好看的。拿它注册账号、过风控，别抱太大期望；正常挂服务没问题。
+
+![赫尔辛基 IP 质量报告：四源一致机房云，ScoreIP 39 分，本机 IP 已打码](/images/natvps-256/helsinki-ipquality.jpg)
+
+![费城 IP 质量报告：分类四源分歧，ScoreIP 28 分、FFraud 64 分，本机 IP 已打码](/images/natvps-256/philly-ipquality.jpg)
 
 ## 优缺点
 
