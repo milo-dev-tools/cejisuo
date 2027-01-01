@@ -19,4 +19,12 @@ route: ""
 iprisk: ""
 source: ""
 samples: "1 台，结论只对本样本负责"
+images: ["/images/{{ .Name }}/benchmark.jpg"]
+faq:
+  - q: ""
+    a: ""
+  - q: ""
+    a: ""
+  - q: ""
+    a: ""
 ---
